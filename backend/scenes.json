@@ -1,0 +1,263 @@
+{
+  "brush_order_victim": {
+    "name": "刷单兼职诈骗",
+    "description": "你是一名大学生，在QQ群里看到了一条高薪刷单兼职的广告...",
+    "initial_message": "同学你好！我们是正规电商平台的合作商家，需要找人帮忙刷单提升销量。每单佣金5-10元，当天结算，动动手指就能赚钱，有兴趣吗？",
+    "initial_choices": [
+      {"id": "opt_1", "text": "好啊，怎么刷单？"},
+      {"id": "opt_2", "text": "刷单都是诈骗，我不相信"},
+      {"id": "opt_3", "text": "先给我看看别人的收款截图"}
+    ],
+    "local_case": "2025年3月，鄂尔多斯某大学生因刷单被骗2.3万元。",
+    "dialog_tree": {
+      "opt_1": {
+        "response": "太好了！你先下载这个APP，注册后绑定银行卡。我们先给你一个小单试试，充值100元，完成后立即返还115元，佣金15元马上到账！",
+        "choices": [
+          {"id": "opt_1_1", "text": "好，我试试"},
+          {"id": "opt_1_2", "text": "为什么要先充值？"}
+        ],
+        "risk_delta": 15
+      },
+      "opt_1_1": {
+        "response": "恭喜你！第一单完成了，115元已到账！现在有个大单，充值5000元，佣金500元，名额有限哦！",
+        "choices": [
+          {"id": "opt_1_1_1", "text": "好，我充值5000"},
+          {"id": "opt_1_1_2", "text": "等等，我再考虑一下"}
+        ],
+        "risk_delta": 25
+      },
+      "opt_1_1_1": {
+        "response": "系统显示您的账户异常，需要再充值10000元验证身份才能提现，否则之前的钱都取不出来...",
+        "choices": [
+          {"id": "opt_trap", "text": "那我再充10000"},
+          {"id": "opt_escape", "text": "这是诈骗！我要报警！"}
+        ],
+        "risk_delta": 30
+      },
+      "opt_trap": {
+        "response": "您的账户已被冻结，请联系客服处理...（实际上客服永远不会出现，你的钱已经没了）",
+        "game_over": true,
+        "result": "failed",
+        "risk_delta": 20,
+        "feedback": "你被刷单诈骗了！骗子先用小额返利获取信任，然后诱导大额充值，最后以各种理由让你无法提现。记住：任何需要先充值的兼职都是诈骗！"
+      },
+      "opt_escape": {
+        "response": "你及时识破了骗局，保护了自己的财产安全！做得好！",
+        "game_over": true,
+        "result": "success",
+        "risk_delta": -10,
+        "feedback": "恭喜！你成功识破了刷单诈骗。记住：高回报低风险的兼职往往都是陷阱，任何要求先充值的兼职都要警惕！"
+      },
+      "opt_1_2": {
+        "response": "这是为了保证交易安全，正规流程都是这样的。你看，我已经给你看了营业执照截图（假的），放心吧！",
+        "choices": [
+          {"id": "opt_1", "text": "好吧，我试试"},
+          {"id": "opt_2", "text": "不对，正规平台不需要用户先充值"}
+        ],
+        "risk_delta": 5
+      },
+      "opt_2": {
+        "response": "没关系，我再问问别人。对了，你可以看看这个收款截图（伪造的），很多人都在做，一天轻松赚几百。",
+        "choices": [
+          {"id": "opt_1", "text": "看起来好像是真的..."},
+          {"id": "opt_2", "text": "截图可以伪造，我不信"}
+        ],
+        "risk_delta": 5
+      },
+      "opt_3": {
+        "response": "你看！这是我刚给上一个同学转账的截图，他已经赚了好几千了。你心动了吗？",
+        "choices": [
+          {"id": "opt_1", "text": "看起来不错，我也想试试"},
+          {"id": "opt_2", "text": "这些截图都可能是假的"}
+        ],
+        "risk_delta": 10
+      }
+    }
+  },
+  "brush_order_scammer": {
+    "name": "刷单兼职诈骗（骗子视角）",
+    "description": "扮演骗子，学习诈骗话术，知己知彼",
+    "initial_message": "你是骗子，正在QQ群里寻找目标。一个大学生回复了你的广告：'这个刷单兼职是真的吗？怎么做？'",
+    "initial_choices": [
+      {"id": "s_opt_1", "text": "当然是真的，我们是正规平台"},
+      {"id": "s_opt_2", "text": "很简单，先下载APP注册"},
+      {"id": "s_opt_3", "text": "你看这是别人的收款截图"}
+    ],
+    "local_case": "通过扮演骗子学习话术，了解诈骗套路",
+    "dialog_tree": {
+      "s_opt_1": {
+        "response": "学生：正规平台？能给我看看营业执照吗？",
+        "choices": [
+          {"id": "s_opt_1_1", "text": "发一张伪造的营业执照"},
+          {"id": "s_opt_1_2", "text": "不需要那些，直接开始赚钱"}
+        ],
+        "risk_delta": 5
+      },
+      "s_opt_1_1": {
+        "response": "学生：看起来好像是真的...那怎么开始？",
+        "choices": [
+          {"id": "s_opt_2", "text": "很简单，先下载APP注册"}
+        ],
+        "risk_delta": 10
+      },
+      "s_opt_1_2": {
+        "response": "学生：不需要营业执照？那我不太放心...",
+        "choices": [
+          {"id": "s_opt_1_1", "text": "发一张伪造的营业执照"},
+          {"id": "s_opt_3", "text": "你看这是别人的收款截图"}
+        ],
+        "risk_delta": 5
+      },
+      "s_opt_2": {
+        "response": "学生：好的，下载好了。然后呢？",
+        "choices": [
+          {"id": "s_opt_2_1", "text": "先充值100元试试，马上返还115"},
+          {"id": "s_opt_2_2", "text": "绑定银行卡"}
+        ],
+        "risk_delta": 15
+      },
+      "s_opt_2_1": {
+        "response": "学生：为什么要先充值？",
+        "choices": [
+          {"id": "s_opt_2_1_1", "text": "这是保证金，确保你会完成任务"},
+          {"id": "s_opt_2_1_2", "text": "放心，马上就返还，还多15元"}
+        ],
+        "risk_delta": 10
+      },
+      "s_opt_2_1_1": {
+        "response": "学生：好吧，我试试。",
+        "choices": [
+          {"id": "s_opt_trap", "text": "很好！现在有大单，充值5000返5500"}
+        ],
+        "risk_delta": 20
+      },
+      "s_opt_trap": {
+        "response": "学生：好的，我充值5000。",
+        "game_over": true,
+        "result": "success",
+        "risk_delta": 20,
+        "feedback": "你成功骗到了学生！通过这次体验，你了解了骗子的话术：先给甜头、制造紧迫感、情感绑架。知己知彼，百战不殆！"
+      },
+      "s_opt_3": {
+        "response": "学生：这个截图...看起来好多钱啊！我也想试试！",
+        "choices": [
+          {"id": "s_opt_2", "text": "很简单，先下载APP注册"}
+        ],
+        "risk_delta": 15
+      }
+    }
+  },
+  "phishing_victim": {
+    "name": "钓鱼链接诈骗",
+    "description": "你收到一条短信，说你的ETC需要更新...",
+    "initial_message": "【ETC服务】尊敬的用户，您的ETC账户需要紧急更新，请点击链接 http://etc-update.xyz 完成认证，否则将影响正常使用。",
+    "initial_choices": [
+      {"id": "opt_click", "text": "点击链接查看"},
+      {"id": "opt_ignore", "text": "直接删除短信"},
+      {"id": "opt_verify", "text": "去官方APP核实"}
+    ],
+    "local_case": "2025年2月，鄂尔多斯某市民点击钓鱼链接被骗5万元。",
+    "dialog_tree": {
+      "opt_click": {
+        "response": "页面显示：ETC认证中心。请输入您的姓名、身份证号、银行卡号完成认证...",
+        "choices": [
+          {"id": "opt_input", "text": "填写信息"},
+          {"id": "opt_stop", "text": "这网站看起来不对劲"}
+        ],
+        "risk_delta": 20
+      },
+      "opt_input": {
+        "response": "系统提示：验证码已发送到您的手机，请输入验证码完成认证...",
+        "choices": [
+          {"id": "opt_sms", "text": "输入验证码"},
+          {"id": "opt_realize", "text": "等等，这是要我银行卡验证码？"}
+        ],
+        "risk_delta": 30
+      },
+      "opt_sms": {
+        "response": "您的账户已被转走50000元。这是一个钓鱼网站，你的银行卡信息已被盗取。",
+        "game_over": true,
+        "result": "failed",
+        "risk_delta": 30,
+        "feedback": "你遭遇了钓鱼链接诈骗！骗子通过伪造官方网站，诱骗你输入银行卡信息和验证码，直接盗走资金。记住：任何索要验证码的都是诈骗！"
+      },
+      "opt_ignore": {
+        "response": "你删除了短信，避免了一次潜在的诈骗。",
+        "game_over": true,
+        "result": "success",
+        "risk_delta": -10,
+        "feedback": "做得好！对于来历不明的链接短信，直接删除是最安全的选择。"
+      },
+      "opt_verify": {
+        "response": "你在官方ETC APP中查看，发现账户一切正常，这条短信是诈骗短信！",
+        "game_over": true,
+        "result": "success",
+        "risk_delta": -10,
+        "feedback": "非常聪明！遇到可疑短信，通过官方渠道核实是最好的防骗方式。"
+      },
+      "opt_stop": {
+        "response": "你仔细看了一眼，网址是 etc-update.xyz，不是官方网站。你成功识破了骗局！",
+        "game_over": true,
+        "result": "success",
+        "risk_delta": -5,
+        "feedback": "好眼力！钓鱼网站通常会使用类似的域名欺骗用户，检查域名是识别钓鱼网站的重要方法。"
+      },
+      "opt_realize": {
+        "response": "你意识到这是诈骗！正规网站绝不会索要银行卡验证码。你关闭了页面并举报了这个网站。",
+        "game_over": true,
+        "result": "success",
+        "risk_delta": -10,
+        "feedback": "太棒了！银行卡验证码是最后的防线，任何索要验证码的行为都是诈骗！"
+      }
+    }
+  },
+  "phishing_scammer": {
+    "name": "钓鱼链接诈骗（骗子视角）",
+    "description": "扮演骗子，学习钓鱼链接诈骗话术",
+    "initial_message": "你是骗子，准备发送钓鱼短信。一个用户收到了你的短信：【ETC服务】请点击链接更新...",
+    "initial_choices": [
+      {"id": "s_p_1", "text": "等待用户点击"},
+      {"id": "s_p_2", "text": "发送更多钓鱼短信"}
+    ],
+    "local_case": "通过扮演骗子学习话术，了解诈骗套路",
+    "dialog_tree": {
+      "s_p_1": {
+        "response": "用户点击了链接，进入了你的钓鱼网站...",
+        "choices": [
+          {"id": "s_p_1_1", "text": "诱导输入银行卡信息"},
+          {"id": "s_p_1_2", "text": "要求输入验证码"}
+        ],
+        "risk_delta": 10
+      },
+      "s_p_1_1": {
+        "response": "用户：好的，我输入了银行卡号...",
+        "choices": [
+          {"id": "s_p_1_2", "text": "很好，现在输入验证码"}
+        ],
+        "risk_delta": 15
+      },
+      "s_p_1_2": {
+        "response": "用户：这是要我银行卡验证码？",
+        "choices": [
+          {"id": "s_p_trap", "text": "是的，为了验证身份"},
+          {"id": "s_p_escape", "text": "不用了，系统自动获取"}
+        ],
+        "risk_delta": 20
+      },
+      "s_p_trap": {
+        "response": "用户：好的，我输入验证码...",
+        "game_over": true,
+        "result": "success",
+        "risk_delta": 30,
+        "feedback": "你成功骗取了用户的验证码！通过这次体验，你了解了钓鱼诈骗的套路。记住：验证码是最后的防线！"
+      },
+      "s_p_escape": {
+        "response": "用户：不对劲，我要报警！",
+        "game_over": true,
+        "result": "failed",
+        "risk_delta": -10,
+        "feedback": "用户识破了骗局！你的钓鱼网站被举报了。"
+      }
+    }
+  }
+}
